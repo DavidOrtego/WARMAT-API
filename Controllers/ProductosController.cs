@@ -16,9 +16,9 @@ public class ProductosController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<ActionResult<List<ProductoResponseDto>>> GetAll()
+    public async Task<ActionResult<List<ProductoResponseDto>>> GetAll([FromQuery] ProductoFilterDto filtro)
     {
-        var productos = await _service.GetAllAsync();
+        var productos = await _service.GetAllAsync(filtro);
         return Ok(productos);
     }
 
