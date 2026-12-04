@@ -9,10 +9,12 @@ namespace WarmatApi.Controllers;
 public class MarcasController : ControllerBase
 {
     private readonly IMarcaService _service;
+    private readonly IProductoService _productoService;
 
-    public MarcasController(IMarcaService service)
+    public MarcasController(IMarcaService service, IProductoService productoService)
     {
         _service = service;
+        _productoService = productoService;
     }
 
     [HttpGet]
@@ -27,10 +29,20 @@ public class MarcasController : ControllerBase
     {
         var marca = await _service.GetByIdAsync(id);
         if (marca is null)
-        {
-            return NotFound(new { message= $"No se encontró la marca con id {id}." });
-        }
+            return NotFound(new { message = $"No se encontró la marca con id {id}." });
+
         return Ok(marca);
+    }
+
+    [HttpGet("{id:int}/productos")]
+    public async Task<ActionResult<List<ProductoResponseDto>>> GetProductos(int id)
+    {
+        var marca = await _service.GetByIdAsync(id);
+        if (marca is null)
+            return NotFound(new { message = $"No se encontró la marca con id {id}." });
+
+        var productos = await _productoService.GetByMarcaIdAsync(id);
+        return Ok(productos);
     }
 
     [HttpPost]

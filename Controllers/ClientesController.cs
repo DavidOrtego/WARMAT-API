@@ -9,10 +9,12 @@ namespace WarmatApi.Controllers;
 public class ClientesController : ControllerBase
 {
     private readonly IClienteService _service;
+    private readonly IPedidoService _pedidoService;
 
-    public ClientesController(IClienteService service)
+    public ClientesController(IClienteService service, IPedidoService pedidoService)
     {
         _service = service;
+        _pedidoService = pedidoService;
     }
 
     [HttpGet]
@@ -30,6 +32,17 @@ public class ClientesController : ControllerBase
             return NotFound(new { message = $"No se encontró el cliente con id {id}." });
 
         return Ok(cliente);
+    }
+
+    [HttpGet("{id:int}/pedidos")]
+    public async Task<ActionResult<List<PedidoResponseDto>>> GetPedidos(int id)
+    {
+        var cliente = await _service.GetByIdAsync(id);
+        if (cliente is null)
+            return NotFound(new { message = $"No se encontró el cliente con id {id}." });
+
+        var pedidos = await _pedidoService.GetByClienteIdAsync(id);
+        return Ok(pedidos);
     }
 
     [HttpPost]
