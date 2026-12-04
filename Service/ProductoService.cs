@@ -20,9 +20,21 @@ public class ProductoService : IProductoService
         _marcaRepository = marcaRepository;
     }
 
-    public async Task<List<ProductoResponseDto>> GetAllAsync()
+    public async Task<List<ProductoResponseDto>> GetAllAsync(ProductoFilterDto? filtro = null)
     {
-        var productos = await _productoRepository.GetAllAsync();
+        var productos = await _productoRepository.GetAllAsync(filtro);
+        return productos.Select(MapToDto).ToList();
+    }
+
+    public async Task<List<ProductoResponseDto>> GetByDisciplinaIdAsync(int disciplinaId)
+    {
+        var productos = await _productoRepository.GetByDisciplinaIdAsync(disciplinaId);
+        return productos.Select(MapToDto).ToList();
+    }
+
+    public async Task<List<ProductoResponseDto>> GetByMarcaIdAsync(int marcaId)
+    {
+        var productos = await _productoRepository.GetByMarcaIdAsync(marcaId);
         return productos.Select(MapToDto).ToList();
     }
 

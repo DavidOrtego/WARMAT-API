@@ -1,5 +1,6 @@
 using Microsoft.Data.SqlClient;
 using WarmatApi.Models;
+using WarmatApi.DTOs;
 
 namespace WarmatApi.Repositories;
 public class ProductoRepository : IProductoRepository
@@ -12,7 +13,75 @@ public class ProductoRepository : IProductoRepository
             ?? throw new InvalidOperationException("No se encontró la cadena de concexion 'DefaultConnection'.");
     }
 
-    public async Task<List<Producto>> GetAllAsync()
+        public async Task<List<Producto>> GetAllAsync(ProductoFilterDto? filtro = null)
+    {
+        var productos = new List<Producto>();
+
+        using var connection = new SqlConnection(_connectionString);
+        await connection.OpenAsync();
+
+        var sql = @"
+            SELECT p.Id, p.Nombre, p.Talla, p.Precio, p.Stock, p.EsHomologado,
+                   p.DisciplinaId, d.Nombre AS DisciplinaNombre,
+                   p.MarcaId, m.Nombre AS MarcaNombre
+            FROM Productos p
+            INNER JOIN Disciplinas d ON p.DisciplinaId = d.Id
+            INNER JOIN Marcas m ON p.MarcaId = m.Id";
+
+        var condiciones = new List<string>();
+        var parametros = new List<SqlParameter>();
+
+        if (filtro is not null)
+        {
+            if (!string.IsNullOrWhiteSpace(filtro.Buscar))
+            {
+                condiciones.Add("p.Nombre LIKE @Buscar");
+                parametros.Add(new SqlParameter("@Buscar", $"%{filtro.Buscar.Trim()}%"));
+            }
+
+            if (!string.IsNullOrWhiteSpace(filtro.Talla))
+            {
+                condiciones.Add("LOWER(p.Talla) = LOWER(@Talla)");
+                parametros.Add(new SqlParameter("@Talla", filtro.Talla.Trim()));
+            }
+
+            if (filtro.EsHomologado.HasValue)
+            {
+                condiciones.Add("p.EsHomologado = @EsHomologado");
+                parametros.Add(new SqlParameter("@EsHomologado", filtro.EsHomologado.Value));
+            }
+        }
+
+        if (condiciones.Count > 0)
+            sql += " WHERE " + string.Join(" AND ", condiciones);
+
+        var columnaOrden = filtro?.OrdenarPor?.ToLowerInvariant() switch
+        {
+            "nombre" => "p.Nombre",
+            "precio" => "p.Precio",
+            _ => "p.Id"
+        };
+
+        var direccion = filtro?.Orden?.Equals("desc", StringComparison.OrdinalIgnoreCase) == true
+            ? "DESC"
+            : "ASC";
+
+        sql += $" ORDER BY {columnaOrden} {direccion}";
+
+        using var command = new SqlCommand(sql, connection);
+        if (parametros.Count > 0)
+            command.Parameters.AddRange(parametros.ToArray());
+
+        using var reader = await command.ExecuteReaderAsync();
+        while (await reader.ReadAsync())
+        {
+            productos.Add(MapProducto(reader));
+        }
+
+        return productos;
+    }
+
+    public async Task<List<Producto>> GetByDisciplinaIdAsync(int disciplinaId)
     {
         var productos = new List<Producto>();
 
@@ -26,15 +95,47 @@ public class ProductoRepository : IProductoRepository
             FROM Productos p
             INNER JOIN Disciplinas d ON p.DisciplinaId = d.Id
             INNER JOIN Marcas m ON p.MarcaId = m.Id
+            WHERE p.DisciplinaId = @DisciplinaId
             ORDER BY p.Id";
 
         using var command = new SqlCommand(sql, connection);
-        using var reader = await command.ExecuteReaderAsync();
+        command.Parameters.AddWithValue("@DisciplinaId", disciplinaId);
 
+        using var reader = await command.ExecuteReaderAsync();
         while (await reader.ReadAsync())
         {
             productos.Add(MapProducto(reader));
         }
+
+        return productos;
+    }
+
+    public async Task<List<Producto>> GetByMarcaIdAsync(int marcaId)
+    {
+        var productos = new List<Producto>();
+
+        using var connection = new SqlConnection(_connectionString);
+        await connection.OpenAsync();
+
+        const string sql = @"
+            SELECT p.Id, p.Nombre, p.Talla, p.Precio, p.Stock, p.EsHomologado,
+                   p.DisciplinaId, d.Nombre AS DisciplinaNombre,
+                   p.MarcaId, m.Nombre AS MarcaNombre
+            FROM Productos p
+            INNER JOIN Disciplinas d ON p.DisciplinaId = d.Id
+            INNER JOIN Marcas m ON p.MarcaId = m.Id
+            WHERE p.MarcaId = @MarcaId
+            ORDER BY p.Id";
+
+        using var command = new SqlCommand(sql, connection);
+        command.Parameters.AddWithValue("@MarcaId", marcaId);
+
+        using var reader = await command.ExecuteReaderAsync();
+        while (await reader.ReadAsync())
+        {
+            productos.Add(MapProducto(reader));
+        }
+
         return productos;
     }
 

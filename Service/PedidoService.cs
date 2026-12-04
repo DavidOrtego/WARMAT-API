@@ -17,9 +17,15 @@ public class PedidoService : IPedidoService
         _productoRepository = productoRepository;
     }
 
-    public async Task<List<PedidoResponseDto>> GetAllAsync()
+    public async Task<List<PedidoResponseDto>> GetAllAsync(PedidoFilterDto? filtro = null)
     {
-        var pedidos = await _pedidoRepository.GetAllAsync();
+        var pedidos = await _pedidoRepository.GetAllAsync(filtro);
+        return pedidos.Select(MapToDto).ToList();
+    }
+
+    public async Task<List<PedidoResponseDto>> GetByClienteIdAsync(int clienteId)
+    {
+        var pedidos = await _pedidoRepository.GetByClienteIdAsync(clienteId);
         return pedidos.Select(MapToDto).ToList();
     }
 
