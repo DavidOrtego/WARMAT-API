@@ -1,0 +1,1671 @@
+{
+  "info": {
+    "name": "Warmat API - Colección Completa",
+    "description": "Colección de peticiones HTTP para documentar y probar todos los endpoints de Warmat API (.NET 10 + SQL Server + Docker): CRUD de las 5 entidades, recursos relacionados, búsquedas/filtros/ordenaciones, estadísticas y manejo de errores (400, 404, 409).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "8b3f5e2c-9a41-4c7a-8e3d-1f6b7c9d2e4a"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:9163",
+      "type": "string"
+    },
+    {
+      "key": "marcaId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "disciplinaId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "productoId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "clienteId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "pedidoId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Marcas",
+      "description": "Operaciones CRUD completas sobre el recurso /api/Marcas.",
+      "item": [
+        {
+          "name": "Listar todas las marcas",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Devuelve una lista de marcas', () => pm.expect(pm.response.json()).to.be.an('array').and.not.be.empty);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Marcas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Marcas"
+              ]
+            },
+            "description": "Obtiene todas las marcas registradas ordenadas por Id."
+          },
+          "response": []
+        },
+        {
+          "name": "Obtener marca por Id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Contiene nombre y pais', () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.id).to.eql(1);",
+                  "  pm.expect(json).to.have.property('nombre');",
+                  "  pm.expect(json).to.have.property('pais');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Marcas/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Marcas",
+                "1"
+              ]
+            },
+            "description": "Obtiene el detalle de la marca con Id 1."
+          },
+          "response": []
+        },
+        {
+          "name": "Crear marca",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 201 Created', () => pm.response.to.have.status(201));",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.id).to.be.a('number');",
+                  "pm.collectionVariables.set('marcaId', json.id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"RDX Sports\",\n  \"pais\": \"Reino Unido\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Marcas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Marcas"
+              ]
+            },
+            "description": "Crea una nueva marca y guarda su Id en la variable {{marcaId}}."
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar marca",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 204 No Content', () => pm.response.to.have.status(204));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"RDX Sports Pro\",\n  \"pais\": \"Reino Unido\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Marcas/{{marcaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Marcas",
+                "{{marcaId}}"
+              ]
+            },
+            "description": "Actualiza la marca creada anteriormente."
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar marca",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 204 No Content', () => pm.response.to.have.status(204));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Marcas/{{marcaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Marcas",
+                "{{marcaId}}"
+              ]
+            },
+            "description": "Elimina la marca de prueba creada."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Disciplinas",
+      "description": "Operaciones CRUD completas sobre el recurso /api/Disciplinas.",
+      "item": [
+        {
+          "name": "Listar todas las disciplinas",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Devuelve una lista de disciplinas', () => pm.expect(pm.response.json()).to.be.an('array').and.not.be.empty);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Disciplinas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Disciplinas"
+              ]
+            },
+            "description": "Obtiene todas las disciplinas de combate disponibles."
+          },
+          "response": []
+        },
+        {
+          "name": "Obtener disciplina por Id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.expect(pm.response.json().id).to.eql(1);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Disciplinas/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Disciplinas",
+                "1"
+              ]
+            },
+            "description": "Obtiene la disciplina con Id 1 (MMA)."
+          },
+          "response": []
+        },
+        {
+          "name": "Crear disciplina",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 201 Created', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('disciplinaId', pm.response.json().id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Sambo\",\n  \"descripcion\": \"Arte marcial ruso enfocado en derribos y llaves de pierna.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Disciplinas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Disciplinas"
+              ]
+            },
+            "description": "Crea una nueva disciplina y guarda su Id en {{disciplinaId}}."
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar disciplina",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 204 No Content', () => pm.response.to.have.status(204));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Combat Sambo\",\n  \"descripcion\": \"Modalidad de Sambo con golpeo y lucha en suelo.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Disciplinas/{{disciplinaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Disciplinas",
+                "{{disciplinaId}}"
+              ]
+            },
+            "description": "Actualiza la disciplina creada."
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar disciplina",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 204 No Content', () => pm.response.to.have.status(204));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Disciplinas/{{disciplinaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Disciplinas",
+                "{{disciplinaId}}"
+              ]
+            },
+            "description": "Elimina la disciplina de prueba."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Productos",
+      "description": "Operaciones CRUD completas sobre el recurso /api/Productos.",
+      "item": [
+        {
+          "name": "Listar todos los productos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Devuelve lista con marca y disciplina', () => {",
+                  "  const arr = pm.response.json();",
+                  "  pm.expect(arr).to.be.an('array').and.not.be.empty;",
+                  "  pm.expect(arr[0]).to.have.property('marcaNombre');",
+                  "  pm.expect(arr[0]).to.have.property('disciplinaNombre');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Productos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Productos"
+              ]
+            },
+            "description": "Obtiene todos los productos con nombre de marca y disciplina."
+          },
+          "response": []
+        },
+        {
+          "name": "Obtener producto por Id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.expect(pm.response.json().id).to.eql(1);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Productos/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Productos",
+                "1"
+              ]
+            },
+            "description": "Obtiene el producto con Id 1."
+          },
+          "response": []
+        },
+        {
+          "name": "Crear producto",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 201 Created', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('productoId', pm.response.json().id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Bucal Doble Capa Pro\",\n  \"talla\": \"Única\",\n  \"precio\": 19.95,\n  \"stock\": 40,\n  \"esHomologado\": true,\n  \"disciplinaId\": 1,\n  \"marcaId\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Productos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Productos"
+              ]
+            },
+            "description": "Crea un nuevo producto asociado a Disciplina 1 y Marca 1."
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar producto",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 204 No Content', () => pm.response.to.have.status(204));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Bucal Doble Capa Pro Gel\",\n  \"talla\": \"Única\",\n  \"precio\": 22.50,\n  \"stock\": 35,\n  \"esHomologado\": true,\n  \"disciplinaId\": 1,\n  \"marcaId\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Productos/{{productoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Productos",
+                "{{productoId}}"
+              ]
+            },
+            "description": "Actualiza el producto de prueba creado."
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar producto",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 204 No Content', () => pm.response.to.have.status(204));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Productos/{{productoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Productos",
+                "{{productoId}}"
+              ]
+            },
+            "description": "Elimina el producto de prueba."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Clientes",
+      "description": "Operaciones CRUD completas sobre el recurso /api/Clientes.",
+      "item": [
+        {
+          "name": "Listar todos los clientes",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Devuelve una lista de clientes', () => pm.expect(pm.response.json()).to.be.an('array').and.not.be.empty);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Clientes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Clientes"
+              ]
+            },
+            "description": "Obtiene todos los clientes registrados."
+          },
+          "response": []
+        },
+        {
+          "name": "Obtener cliente por Id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.expect(pm.response.json().id).to.eql(1);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Clientes/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Clientes",
+                "1"
+              ]
+            },
+            "description": "Obtiene el cliente con Id 1."
+          },
+          "response": []
+        },
+        {
+          "name": "Crear cliente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 201 Created', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('clienteId', pm.response.json().id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Diego Martín\",\n  \"email\": \"diego.postman@warmat.es\",\n  \"fechaNacimiento\": \"1996-05-15T00:00:00Z\",\n  \"esCompetidor\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Clientes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Clientes"
+              ]
+            },
+            "description": "Crea un cliente de prueba y guarda su Id en {{clienteId}}."
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar cliente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 204 No Content', () => pm.response.to.have.status(204));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Diego Martín Ruiz\",\n  \"email\": \"diego.postman@warmat.es\",\n  \"fechaNacimiento\": \"1996-05-15T00:00:00Z\",\n  \"esCompetidor\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Clientes/{{clienteId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Clientes",
+                "{{clienteId}}"
+              ]
+            },
+            "description": "Actualiza el cliente de prueba manteniendo su email."
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar cliente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 204 No Content', () => pm.response.to.have.status(204));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Clientes/{{clienteId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Clientes",
+                "{{clienteId}}"
+              ]
+            },
+            "description": "Elimina el cliente de prueba."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Pedidos",
+      "description": "Operaciones CRUD completas sobre el recurso /api/Pedidos.",
+      "item": [
+        {
+          "name": "Listar todos los pedidos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Devuelve lista de pedidos', () => pm.expect(pm.response.json()).to.be.an('array').and.not.be.empty);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Pedidos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Pedidos"
+              ]
+            },
+            "description": "Obtiene todos los pedidos con nombre de cliente y producto."
+          },
+          "response": []
+        },
+        {
+          "name": "Obtener pedido por Id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.expect(pm.response.json().id).to.eql(1);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Pedidos/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Pedidos",
+                "1"
+              ]
+            },
+            "description": "Obtiene el pedido con Id 1."
+          },
+          "response": []
+        },
+        {
+          "name": "Crear pedido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 201 Created', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('pedidoId', pm.response.json().id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"total\": 89.50,\n  \"entregado\": false,\n  \"clienteId\": 1,\n  \"productoId\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Pedidos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Pedidos"
+              ]
+            },
+            "description": "Crea un nuevo pedido (la fecha se asigna automáticamente en UTC si se omite)."
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar pedido (marcar entregado)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 204 No Content', () => pm.response.to.have.status(204));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"total\": 89.50,\n  \"entregado\": true,\n  \"clienteId\": 1,\n  \"productoId\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Pedidos/{{pedidoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Pedidos",
+                "{{pedidoId}}"
+              ]
+            },
+            "description": "Actualiza el pedido de prueba marcándolo como entregado."
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar pedido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 204 No Content', () => pm.response.to.have.status(204));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Pedidos/{{pedidoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Pedidos",
+                "{{pedidoId}}"
+              ]
+            },
+            "description": "Elimina el pedido de prueba."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Recursos Relacionados",
+      "description": "Endpoints REST anidados para consultar entidades relacionadas.",
+      "item": [
+        {
+          "name": "Productos de una Disciplina (Boxeo - Id 4)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Todos pertenecen a Disciplina 4', () => {",
+                  "  const arr = pm.response.json();",
+                  "  pm.expect(arr).to.be.an('array').and.not.be.empty;",
+                  "  arr.forEach(p => pm.expect(p.disciplinaId).to.eql(4));",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Disciplinas/4/productos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Disciplinas",
+                "4",
+                "productos"
+              ]
+            },
+            "description": "Devuelve los productos pertenecientes a la disciplina con Id 4 (Boxeo)."
+          },
+          "response": []
+        },
+        {
+          "name": "Productos de una Marca (Venum - Id 1)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Todos pertenecen a Marca 1', () => {",
+                  "  const arr = pm.response.json();",
+                  "  pm.expect(arr).to.be.an('array').and.not.be.empty;",
+                  "  arr.forEach(p => pm.expect(p.marcaId).to.eql(1));",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Marcas/1/productos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Marcas",
+                "1",
+                "productos"
+              ]
+            },
+            "description": "Devuelve los productos de la marca con Id 1 (Venum)."
+          },
+          "response": []
+        },
+        {
+          "name": "Pedidos de un Cliente (Id 1)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Todos pertenecen al Cliente 1', () => {",
+                  "  const arr = pm.response.json();",
+                  "  pm.expect(arr).to.be.an('array').and.not.be.empty;",
+                  "  arr.forEach(p => pm.expect(p.clienteId).to.eql(1));",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Clientes/1/pedidos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Clientes",
+                "1",
+                "pedidos"
+              ]
+            },
+            "description": "Devuelve el historial de pedidos del cliente con Id 1."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Búsquedas, Filtros y Ordenaciones",
+      "description": "Pruebas de query params para búsqueda por texto, filtros y ordenación por propiedades distintas del Id.",
+      "item": [
+        {
+          "name": "Buscar productos por nombre y ordenar por precio DESC",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "const arr = pm.response.json();",
+                  "pm.test('Ordenados de mayor a menor precio', () => {",
+                  "  pm.expect(arr.length).to.be.above(1);",
+                  "  pm.expect(arr[0].precio).to.be.at.least(arr[1].precio);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Productos?buscar=Guant&ordenarPor=precio&orden=desc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Productos"
+              ],
+              "query": [
+                {
+                  "key": "buscar",
+                  "value": "Guant"
+                },
+                {
+                  "key": "ordenarPor",
+                  "value": "precio"
+                },
+                {
+                  "key": "orden",
+                  "value": "desc"
+                }
+              ]
+            },
+            "description": "Busca productos cuyo nombre contenga 'Guant' ordenados por precio descendente."
+          },
+          "response": []
+        },
+        {
+          "name": "Filtrar productos por talla L y homologados",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Cumplen talla L y esHomologado=true', () => {",
+                  "  const arr = pm.response.json();",
+                  "  pm.expect(arr).to.be.an('array').and.not.be.empty;",
+                  "  arr.forEach(p => {",
+                  "    pm.expect(p.talla.toUpperCase()).to.eql('L');",
+                  "    pm.expect(p.esHomologado).to.eql(true);",
+                  "  });",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Productos?talla=L&esHomologado=true",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Productos"
+              ],
+              "query": [
+                {
+                  "key": "talla",
+                  "value": "L"
+                },
+                {
+                  "key": "esHomologado",
+                  "value": "true"
+                }
+              ]
+            },
+            "description": "Filtra productos de talla L que estén homologados para competición."
+          },
+          "response": []
+        },
+        {
+          "name": "Ordenar productos por nombre ASC",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.expect(pm.response.json()).to.be.an('array').and.not.be.empty;"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Productos?ordenarPor=nombre&orden=asc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Productos"
+              ],
+              "query": [
+                {
+                  "key": "ordenarPor",
+                  "value": "nombre"
+                },
+                {
+                  "key": "orden",
+                  "value": "asc"
+                }
+              ]
+            },
+            "description": "Lista los productos ordenados alfabéticamente por nombre."
+          },
+          "response": []
+        },
+        {
+          "name": "Filtrar pedidos pendientes y ordenar por total DESC",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Todos pendientes y ordenados por total DESC', () => {",
+                  "  const arr = pm.response.json();",
+                  "  pm.expect(arr).to.be.an('array').and.not.be.empty;",
+                  "  arr.forEach(p => pm.expect(p.entregado).to.eql(false));",
+                  "  if (arr.length > 1) pm.expect(arr[0].total).to.be.at.least(arr[1].total);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Pedidos?entregado=false&ordenarPor=total&orden=desc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Pedidos"
+              ],
+              "query": [
+                {
+                  "key": "entregado",
+                  "value": "false"
+                },
+                {
+                  "key": "ordenarPor",
+                  "value": "total"
+                },
+                {
+                  "key": "orden",
+                  "value": "desc"
+                }
+              ]
+            },
+            "description": "Filtra los pedidos no entregados ordenados del mayor al menor importe."
+          },
+          "response": []
+        },
+        {
+          "name": "Ordenar pedidos por fecha DESC",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.expect(pm.response.json()).to.be.an('array').and.not.be.empty;"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Pedidos?ordenarPor=fecha&orden=desc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Pedidos"
+              ],
+              "query": [
+                {
+                  "key": "ordenarPor",
+                  "value": "fecha"
+                },
+                {
+                  "key": "orden",
+                  "value": "desc"
+                }
+              ]
+            },
+            "description": "Lista los pedidos desde el más reciente al más antiguo."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Estadísticas",
+      "description": "Endpoints de información estadística y agregada.",
+      "item": [
+        {
+          "name": "Resumen de ventas",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Devuelve métricas de ventas', () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json).to.have.property('totalPedidos');",
+                  "  pm.expect(json).to.have.property('ingresosTotales');",
+                  "  pm.expect(json).to.have.property('ticketMedio');",
+                  "  pm.expect(json).to.have.property('pedidoMaximo');",
+                  "  pm.expect(json).to.have.property('pedidoMinimo');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Estadisticas/ventas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Estadisticas",
+                "ventas"
+              ]
+            },
+            "description": "Calcula totales, entregados, pendientes, ingresos totales, ticket medio, máximo y mínimo."
+          },
+          "response": []
+        },
+        {
+          "name": "Productos agrupados por disciplina",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Devuelve estadísticas por disciplina', () => {",
+                  "  const arr = pm.response.json();",
+                  "  pm.expect(arr).to.be.an('array').and.not.be.empty;",
+                  "  pm.expect(arr[0]).to.have.property('disciplinaNombre');",
+                  "  pm.expect(arr[0]).to.have.property('totalProductos');",
+                  "  pm.expect(arr[0]).to.have.property('precioPromedio');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Estadisticas/productos-por-disciplina",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Estadisticas",
+                "productos-por-disciplina"
+              ]
+            },
+            "description": "Devuelve recuento de productos, stock total y precio promedio/máximo/mínimo por disciplina."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Casos de Error (400, 404, 409)",
+      "description": "Validación de manejo de errores HTTP y reglas de negocio.",
+      "item": [
+        {
+          "name": "404 - Producto inexistente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 404 Not Found', () => pm.response.to.have.status(404));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Productos/9999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Productos",
+                "9999"
+              ]
+            },
+            "description": "Comprueba que consultar un Id inexistente devuelve 404."
+          },
+          "response": []
+        },
+        {
+          "name": "404 - Pedidos de cliente inexistente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 404 Not Found', () => pm.response.to.have.status(404));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Clientes/9999/pedidos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Clientes",
+                "9999",
+                "pedidos"
+              ]
+            },
+            "description": "Comprueba que un recurso relacionado con padre inexistente devuelve 404."
+          },
+          "response": []
+        },
+        {
+          "name": "400 - Validación DTO (precio inválido y nombre vacío)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 400 Bad Request', () => pm.response.to.have.status(400));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"\",\n  \"talla\": \"M\",\n  \"precio\": 0,\n  \"stock\": -5,\n  \"esHomologado\": false,\n  \"disciplinaId\": 1,\n  \"marcaId\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Productos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Productos"
+              ]
+            },
+            "description": "Comprueba que las Data Annotations rechazan datos inválidos con 400."
+          },
+          "response": []
+        },
+        {
+          "name": "400 - Clave foránea inexistente al crear producto",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 400 Bad Request', () => pm.response.to.have.status(400));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Producto con FK falsa\",\n  \"talla\": \"M\",\n  \"precio\": 29.99,\n  \"stock\": 5,\n  \"esHomologado\": false,\n  \"disciplinaId\": 9999,\n  \"marcaId\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Productos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Productos"
+              ]
+            },
+            "description": "Comprueba que el servicio valida la existencia de DisciplinaId devolviendo 400."
+          },
+          "response": []
+        },
+        {
+          "name": "409 - Email duplicado al crear cliente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 409 Conflict', () => pm.response.to.have.status(409));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Cliente Duplicado\",\n  \"email\": \"ilia.navarro@warmat.es\",\n  \"fechaNacimiento\": \"1995-01-01T00:00:00Z\",\n  \"esCompetidor\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Clientes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Clientes"
+              ]
+            },
+            "description": "Comprueba que registrar un email ya existente devuelve 409 Conflict."
+          },
+          "response": []
+        },
+        {
+          "name": "409 - Eliminar marca con productos asociados",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 409 Conflict', () => pm.response.to.have.status(409));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Marcas/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Marcas",
+                "1"
+              ]
+            },
+            "description": "Comprueba que intentar eliminar una marca con productos vinculados devuelve 409 Conflict."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
